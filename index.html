@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Forever ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#fff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.card{
+  width:360px;
+  background:white;
+  border-radius:30px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  animation:fade 1s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.hidden{display:none;}
+
+.title{
+  color:#ff4f8b;
+  font-size:22px;
+  font-weight:600;
+}
+
+.subtitle{
+  color:#777;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.photo{
+  width:130px;
+  border-radius:20px;
+  margin:12px 0;
+}
+
+/* 🔐 PASSWORD DOTS */
+.dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:10px 0 15px;
+}
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#ffd6e8;
+}
+.dot.active{
+  background:#ff4f8b;
+  animation:pop .3s ease;
+}
+@keyframes pop{
+  50%{transform:scale(1.5);}
+}
+
+/* 🔢 KEYPAD */
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:10px;
+}
+.keypad button{
+  padding:14px;
+  border:none;
+  border-radius:18px;
+  font-size:18px;
+  background:#ff4f8b;
+  color:white;
+  box-shadow:0 6px 12px rgba(255,79,139,.4);
+  transition:.2s;
+}
+.keypad button:active{
+  transform:scale(.9);
+}
+
+.clear{
+  background:#aaa !important;
+}
+
+button.main{
+  background:#ff4f8b;
+  border:none;
+  color:white;
+  padding:12px 28px;
+  border-radius:30px;
+  font-size:16px;
+  margin-top:18px;
+}
+
+/* ⬅️ BACK BUTTON */
+button.back{
+  background:#ddd;
+  border:none;
+  color:#555;
+  padding:10px 24px;
+  border-radius:25px;
+  font-size:14px;
+  margin-top:12px;
+}
+
+.counter{
+  margin-top:15px;
+  font-size:15px;
+  font-weight:500;
+}
+
+.big{
+  color:#ff4f8b;
+  font-size:18px;
+  font-weight:600;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+.gallery img{
+  width:100%;
+  border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 PASSWORD PAGE -->
+<div class="card" id="login">
+  <div class="title">A Small Gift For You 🎁</div>
+  <div class="subtitle">Enter our secret code ❤️</div>
+
+  <img src="nafi vaia 6.jpeg" class="photo">
+
+  <div class="dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <div class="keypad">
+    <button onclick="press(1)">1</button>
+    <button onclick="press(2)">2</button>
+    <button onclick="press(3)">3</button>
+    <button onclick="press(4)">4</button>
+    <button onclick="press(5)">5</button>
+    <button onclick="press(6)">6</button>
+    <button onclick="press(7)">7</button>
+    <button onclick="press(8)">8</button>
+    <button onclick="press(9)">9</button>
+    <button class="clear" onclick="clearPass()">⌫</button>
+    <button onclick="press(0)">0</button>
+    <button onclick="unlock()">❤️</button>
+  </div>
+</div>
+
+<!-- ⏳ COUNTER PAGE -->
+<div class="card hidden" id="counter">
+  <div class="title">Our Beautiful Journey 💕</div>
+  <div class="big">Together Since 02 August 2024</div>
+  <div class="counter" id="time"></div>
+  <button class="main" onclick="openGallery()">You & Me Forever 💑</button>
+</div>
+
+<!-- 🖼️ GALLERY PAGE -->
+<div class="card hidden" id="gallery">
+  <div class="title">You & Me ✨</div>
+
+  <div class="gallery">
+    <img src="nafi vaia 1.jpeg">
+    <img src="nafi vaia 2.jpeg">
+    <img src="nafi vaia 8.jpeg">
+    <img src="nafi vaia 4.jpeg">
+    <img src="nafi vaia 5.jpeg">
+    <img src="nafi vaia 7.jpeg">
+    <img src="nafi vaia 3.jpeg">
+    <img src="nafi vaia 9.jpeg">
+    <img src="nafi vaia 10.jpeg">
+  </div>
+
+  <button class="main" onclick="openLetter()">Personal Love Letter 💌</button>
+  <button class="back" onclick="backToCounter()">⬅ Back</button>
+</div>
+
+<!-- 💌 LOVE LETTER PAGE -->
+<div class="card hidden" id="letter">
+  <div class="title">My Love Letter For You 💖</div>
+
+  <div style="margin-top:15px;font-size:15px;line-height:1.7;color:#555;text-align:left;">
+    My love,<br><br>
+
+    You are my favourite part of every day.  
+    With you, life feels softer, warmer, and more meaningful.  
+
+    This new year, I don’t ask for perfection,  
+    I just ask for us — growing together,  
+    choosing each other, every single day. ❤️<br><br>
+
+    Forever yours,<br>
+    💕
+  </div>
+
+  <button class="back" onclick="backToGallery()">⬅ Back</button>
+</div>
+
+<script>
+const PASSWORD = "02082024";
+let input = "";
+const dots = document.querySelectorAll(".dot");
+
+function press(num){
+  if(input.length < PASSWORD.length){
+    input += num;
+    dots[input.length-1].classList.add("active");
+  }
+}
+
+function clearPass(){
+  input="";
+  dots.forEach(d=>d.classList.remove("active"));
+}
+
+function unlock(){
+  if(input === PASSWORD){
+    login.classList.add("hidden");
+    counter.classList.remove("hidden");
+  }else{
+    clearPass();
+    alert("Wrong code 😅 Try again");
+  }
+}
+
+const startDate = new Date("2024-08-02T00:00:00");
+function updateCounter(){
+  const now = new Date();
+  let diff = Math.floor((now - startDate)/1000);
+
+  const days = Math.floor(diff / 86400);
+  diff %= 86400;
+  const hrs = Math.floor(diff / 3600);
+  diff %= 3600;
+  const mins = Math.floor(diff / 60);
+  const secs = diff % 60;
+
+  const years = Math.floor(days / 365);
+  const months = Math.floor((days % 365) / 30);
+
+  time.innerHTML = `
+    ${years} Years ${months} Months<br>
+    ${days} Days : ${hrs} Hrs : ${mins} Mins : ${secs} Secs
+  `;
+}
+setInterval(updateCounter,1000);
+
+function openGallery(){
+  counter.classList.add("hidden");
+  gallery.classList.remove("hidden");
+}
+
+function openLetter(){
+  gallery.classList.add("hidden");
+  letter.classList.remove("hidden");
+}
+
+/* ⬅️ BACK FUNCTIONS */
+function backToCounter(){
+  gallery.classList.add("hidden");
+  counter.classList.remove("hidden");
+}
+
+function backToGallery(){
+  letter.classList.add("hidden");
+  gallery.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
